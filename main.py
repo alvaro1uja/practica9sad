@@ -1,6 +1,9 @@
+from maut import *
+
 def main():
     print("Hello world!")
     print("Ejercicio 1: MAUT en grupo")
+    print("Las filas representan a los expertos, las columnas son criterios o alternativas")
 
     alternativas = ["S1", "S2", "S3", "S4", "S5"]
     criterios = ["Precio", "Destino", "Duracion", "Descuento"]
@@ -40,6 +43,58 @@ def main():
         [8, 12, 3, 9, 14]]
     opiniones = [opinionesprecio, opinionesdestino, opinionesduracion, opinionesdescuento]
     exponentes = [3, 2, 4]
+
+
+    #1. normalizar y aplicar funcion utilidad
+    utilidades = []
+
+    for criterio in range(len(criterios)):
+        print("Criterio:", criterios[criterio])
+        print("Normalizada:")
+        normalizada = normalizar_criterio(opiniones[criterio], tipos[criterio])
+        for fila in normalizada:
+            print([round(x, 4) for x in fila])
+
+        #ahora funcion de utilidad
+        #los demas criterios tienen utilidad lineal
+        if criterio == 0:
+            utilidad = calcular_utilidades_precio(normalizada, exponentes)
+        else:
+            utilidad = normalizada
+        utilidades.append(utilidad)
+        print("Utilidades:")
+        for fila in utilidad:
+            print([round(x, 4) for x in fila])
+
+
+    #2. agregar los pesos de los expertos
+    pesosgrupo = calcularpesosagregados(opinionespesos, poderespesos)
+    print("Pesos grupales:", [round(x, 4) for x in pesosgrupo])
+
+
+    #3. agregar las utilidades de los expertos en cada criterio
+    utilidadesgrupo = []
+    for criterio in range(len(criterios)):
+        agregadas = agregar_expertos(utilidades[criterio], poderesopiniones, criterio)
+        utilidadesgrupo.append(agregadas)
+        print("Utilidad grupal:", criterios[criterio], [round(x, 4) for x in agregadas])
+
+
+    #4. calcular la utilidad global de cada viaje
+    globales = []
+    for alternativa in range(len(alternativas)):
+        total = 0.0
+        for criterio in range(len(criterios)):
+            total = total + utilidadesgrupo[criterio][alternativa]*pesosgrupo[criterio]
+        globales.append(total/sum(pesosgrupo))
+
+    #5. ordenar de mayor a menor utilidad
+    posiciones = sorted(range(len(globales)),key=globales.__getitem__,reverse=True)
+    print("Ranking:")
+    for posicion in posiciones:
+        print(alternativas[posicion], round(globales[posicion], 4))
+
+    print("Recomendado:", alternativas[posiciones[0]])
 
 
 if __name__ == "__main__":
