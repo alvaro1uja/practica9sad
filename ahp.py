@@ -126,3 +126,25 @@ def pesosaproximados(matriz: list[list[float]]) -> list[float]:
     return pesosfilas
 
 
+#agrega las matrices haciendo la media geometrica de cada posicion
+def agregar_matrices(matrices: list[list[list[float]]]) -> list[list[float]]:
+    numeroexpertos = len(matrices)
+    n = len(matrices[0])
+    agregada = []
+
+    for i in range(n):#para cada fila
+        fila = []
+
+        for j in range(n):#para cada columna
+            producto = 1.0
+
+            for matriz in matrices:#para cada decisor
+                producto = producto*matriz[i][j]
+
+            media = producto**(1/numeroexpertos)
+            fila.append(media)
+
+        agregada.append(fila)
+
+    return agregada
+
