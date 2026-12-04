@@ -97,5 +97,79 @@ def main():
     print("Recomendado:", alternativas[posiciones[0]])
 
 
+
+
+
+
+    #Ejercicio 2: AHP en grupo
+    print()
+    print("Ejercicio 2: AHP en grupo")
+
+    alternativas = ["Mall", "Centro", "P. Subt."]
+    criterios = ["Compradores", "Visibilidad", "Competencia", "Costo"]
+
+    #compradores, visibilidad, competencia y costo
+    criteriosexperto1 = [
+        [1, 3, 7, 8],
+        [1/3, 1, 3, 6],
+        [1/7, 1/3, 1, 3],
+        [1/8, 1/6, 1/3, 1]]
+    criteriosexperto2 = [
+        [1, 5, 3, 8],
+        [1/5, 1, 6, 4],
+        [1/3, 1/6, 1, 2],
+        [1/8, 1/4, 1/2, 1]]
+
+    criteriosexperto3 = [
+        [1, 1/2, 1/3, 3],
+        [2, 1, 3, 6],
+        [3, 1/3, 1, 8],
+        [1/3, 1/6, 1/8, 1]]
+    matricescriterios = [criteriosexperto1, criteriosexperto2, criteriosexperto3]
+
+    #experto 1, orden: compradores, visibilidad, competencia y costo
+    alternativasexperto1 = [
+        [[1, 8, 6],
+         [1/8, 1, 1/3],
+         [1/6, 3, 1]],
+        [[1, 5, 1/3],
+         [1/5, 1, 1/7],
+         [3, 7, 1]],
+        [[1, 1/7, 1/2],
+         [7, 1, 4],
+         [2, 1/4, 1]],
+        [[1, 1/8, 1/4],
+         [8, 1, 3],
+         [4, 1/3, 1]]]
+    #experto 2
+    alternativasexperto2 = [
+        [[1, 9, 5],
+         [1/9, 1, 3],
+         [1/5, 1/3, 1]],
+        [[1, 1/5, 1/6],
+         [5, 1, 1/5],
+         [6, 5, 1]],
+        [[1, 2, 7],
+         [1/2, 1, 6],
+         [1/7, 1/6, 1]],
+        [[1, 1/4, 1/8],
+         [4, 1, 3],
+         [8, 1/3, 1]]]
+    #experto 3
+    alternativasexperto3 = [
+        [[1, 2, 3],
+         [1/2, 1, 1/7],
+         [1/3, 7, 1]],
+        [[1, 1/4, 1/2],
+         [4, 1, 3],
+         [2, 1/3, 1]],
+        [[1, 9, 5],
+         [1/9, 1, 3],
+         [1/5, 1/3, 1]],
+        [[1, 1/4, 1/5],
+         [4, 1, 3],
+         [5, 1/3, 1]]]
+    matricesalternativas = [alternativasexperto1, alternativasexperto2, alternativasexperto3]
+
 if __name__ == "__main__":
     main()
