@@ -1,4 +1,5 @@
 from maut import *
+from ahp import *
 
 def main():
     print("Hello world!")
@@ -106,9 +107,9 @@ def main():
     print("Ejercicio 2: AHP en grupo")
 
     alternativas = ["Mall", "Centro", "P. Subt."]
-    criterios = ["Compradores", "Visibilidad", "Competencia", "Costo"]
+    criterios = ["Compradores", "Visibilidad", "Competencia", "coste"]
 
-    #compradores, visibilidad, competencia y costo
+    #compradores, visibilidad, competencia y coste
     criteriosexperto1 = [
         [1, 3, 7, 8],
         [1/3, 1, 3, 6],
@@ -127,7 +128,7 @@ def main():
         [1/3, 1/6, 1/8, 1]]
     matricescriterios = [criteriosexperto1, criteriosexperto2, criteriosexperto3]
 
-    #experto 1, orden: compradores, visibilidad, competencia y costo
+    #experto 1, orden: compradores, visibilidad, competencia y coste
     alternativasexperto1 = [
         [[1, 8, 6],
          [1/8, 1, 1/3],
@@ -170,6 +171,54 @@ def main():
          [4, 1, 3],
          [5, 1/3, 1]]]
     matricesalternativas = [alternativasexperto1, alternativasexperto2, alternativasexperto3]
+
+    #1. agregar las matrices de criterios y alternativas
+    criteriosgrupo = agregar_matrices(matricescriterios)
+    print("Matriz grupal de criterios:")
+    for fila in criteriosgrupo:
+        print([round(x, 4) for x in fila])
+
+    alternativasgrupo = []
+    for criterio in range(len(criterios)):#para cada criterio
+        matrices = []
+        for experto in matricesalternativas:#para cada experto
+            matrices.append(experto[criterio])#obtener la matriz de dicho criterio
+
+        agregada = agregar_matrices(matrices)#agregar las matrices de dicho criterio
+        alternativasgrupo.append(agregada)
+        print("Matriz grupal:", criterios[criterio])
+        for fila in agregada:
+            print([round(x, 4) for x in fila])
+
+
+    #3. comprobar consistencia grupal
+    resultado = test_consistencia(criteriosgrupo)
+    print("Criterios grupales CR:", round(resultado["CR"], 4), "Aceptable:", resultado["aceptable"])
+
+    for criterio in range(len(criterios)):
+        resultado = test_consistencia(alternativasgrupo[criterio])
+        print(criterios[criterio], "CR:", round(resultado["CR"], 4), "Aceptable:", resultado["aceptable"])
+
+
+    #4. calcular pesos y prioridades locales
+    pesosgrupo = media_geometrica(criteriosgrupo)#para la matriz de criterios
+    print("Pesos grupales:", [round(x, 4) for x in pesosgrupo])
+
+    for criterio in range(len(criterios)):#para las matrices de alternativas
+        locales = media_geometrica(alternativasgrupo[criterio])
+        print("Prioridades locales:", criterios[criterio], [round(x, 4) for x in locales])
+
+
+    #5. calcular prioridades globales
+    globales = resolvedorahp(criteriosgrupo, alternativasgrupo, metodo=media_geometrica)
+
+
+    #6. ordenar de mayor a menor prioridad
+    posiciones = sorted(range(len(globales)),key=globales.__getitem__,reverse=True)
+    print("Ranking:")
+    for posicion in posiciones:
+        print(alternativas[posicion], round(globales[posicion], 4))
+    print("Recomendado:", alternativas[posiciones[0]])
 
 if __name__ == "__main__":
     main()
